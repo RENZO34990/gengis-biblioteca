@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/fonts/crimson-pro.css">
 <link rel="stylesheet" href="assets/fonts/cormorant-garamond.css">
 <link rel="stylesheet" href="assets/fonts/atkinson-hyperlegible.css">
+<link rel="stylesheet" href="assets/ruina.css">
 <style>
   :root{
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -529,6 +530,20 @@ h1,h2,h3,.acto-title,.title-pinyin,.title-romaji,.title-romaja,p,li,.lbl{overflo
 <div class="age" aria-hidden="true"></div>
 <div class="lamp" id="lamp" aria-hidden="true"></div>
 <div class="thread" id="thread" aria-hidden="true"><i></i></div>
+
+<section class="ruina" id="ruina" aria-label="Entrada a la biblioteca">
+  <div class="ru-stage">
+    <div class="ru-glow" aria-hidden="true"></div>
+    <canvas class="ru-embers" aria-hidden="true"></canvas>
+    <div class="ru-copy">
+      <p class="ru-ph">Nalanda fue la gran biblioteca de Asia. Según la tradición, <em>ardió durante meses.</em></p>
+      <p class="ru-ph">Esta se levanta distinto: un cuaderno a la vez, <em>piedra por piedra.</em></p>
+      <p class="ru-ph">Tres alas y <em>47 cuadernos.</em> Elige una puerta.</p>
+    </div>
+    <svg class="ru-svg" viewBox="0 0 1600 700"></svg>
+    <p class="ru-hint" aria-hidden="true">desplázate para reconstruirla</p>
+  </div>
+</section>
 
 <nav class="spine-nav" id="spineNav" aria-label="Nalanda">
   <span class="spine-word">Nalanda</span>
@@ -1519,6 +1534,7 @@ h1,h2,h3,.acto-title,.title-pinyin,.title-romaji,.title-romaja,p,li,.lbl{overflo
 })();
 </script>
 <script src="assets/identidad.js" defer></script>
+<script src="assets/ruina.js" defer></script>
 <script>
 // Ambiente propio de cada pais dentro de su seccion: petalos (Japon), linternas (China), ondas (Corea)
 window.addEventListener('load', function(){
