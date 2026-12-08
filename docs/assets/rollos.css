@@ -1,0 +1,20 @@
+/* Nalanda · Rollos: cada cuaderno publicado es un rollo; al abrirlo se despliega hasta cubrir la pantalla */
+.card.ready{overflow:visible;box-shadow:0 1px 2px rgba(22,19,16,.04),inset 0 12px 14px -12px rgba(92,64,28,.3),inset 0 -12px 14px -12px rgba(92,64,28,.3)}
+.card.ready .rod{position:absolute;left:-9px;right:-9px;height:11px;border-radius:6px;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,#9b7548,#d1a76d 38%,#6b4724 72%,#3f2916);box-shadow:0 2px 6px rgba(40,24,8,.32);
+  transition:transform .5s var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.card.ready .rod.t{top:-8px}
+.card.ready .rod.b{bottom:-8px}
+.card.ready .rod::before,.card.ready .rod::after{content:"";position:absolute;top:-2px;width:8px;height:15px;border-radius:4px;background:linear-gradient(180deg,#dcb67e,#7d5733 62%,#4b3019)}
+.card.ready .rod::before{left:-5px}
+.card.ready .rod::after{right:-5px}
+@media (hover:hover){
+  .card.ready:hover .rod.t{transform:translateY(-6px)}
+  .card.ready:hover .rod.b{transform:translateY(6px)}
+}
+.card.ready:focus-visible .rod.t{transform:translateY(-6px)}
+.card.ready:focus-visible .rod.b{transform:translateY(6px)}
+.acto-cards.card-grid{padding:18px 12px}
+/* sello de lectura */
+.card.ready.is-read::after{content:"leído";position:absolute;right:16px;bottom:14px;z-index:1;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#9E2B25;border:1px solid rgba(158,43,37,.55);padding:5px 8px 4px;border-radius:2px;transform:rotate(-6deg);background:rgba(158,43,37,.05)}
+@media (prefers-reduced-motion:reduce){.card.ready .rod{transition:none}}

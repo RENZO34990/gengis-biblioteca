@@ -16,6 +16,10 @@
             bastante grande para que su borde despeje toda la pantalla (en un móvil alto llega más lejos).
             La página de abajo se oscurece al entrar y se aclara al salir.
 
+   ROLLO    (solo Nalanda) Al abrir un cuaderno desde su tarjeta, el rollo se despliega desde la tarjeta hasta cubrir la
+            pantalla con el título; al llegar, se abre por el centro hacia arriba y hacia abajo enrollándose.
+            Se activa con data-tv="rollo" en el enlace.
+
    Ajustes: el objeto CFG de abajo. Color del humo y de la puerta: data-ink en la etiqueta <script>.
    Con movimiento reducido no se intercepta nada: se navega normal.
    API: window.TvT.go(modo, url, x, y), window.TvT.onTitles(fn) para que los titulares suban cuando toca. */
@@ -169,16 +173,70 @@
     setTimeout(function(){ door.remove(); dim.remove(); doc.classList.remove('tv-arr'); doc.classList.remove('tv-hold'); releaseTitles(); }, CFG.doorHold + CFG.doorOut + 60);
   }
 
+  /* ---------- rollo ---------- */
+  var roCss = document.createElement('style');
+  roCss.textContent =
+    '.tv-ro{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}' +
+    '.tv-ro-p{position:absolute;background:linear-gradient(180deg,#e9dec6,#f3ebda 18%,#f3ebda 82%,#e3d6bb);box-shadow:0 18px 60px rgba(0,0,0,.38)}' +
+    '.tv-ro-p::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(120,90,50,.035) 0 2px,transparent 2px 7px);pointer-events:none}' +
+    '.tv-ro-rod{position:absolute;left:-10px;right:-10px;height:14px;border-radius:7px;background:linear-gradient(180deg,#9b7548,#d3a96f 36%,#6b4724 72%,#3f2916);box-shadow:0 3px 9px rgba(40,24,8,.4);z-index:2}' +
+    '.tv-ro-rod::before,.tv-ro-rod::after{content:"";position:absolute;top:-3px;width:10px;height:20px;border-radius:5px;background:linear-gradient(180deg,#dcb67e,#7d5733 62%,#4b3019)}' +
+    '.tv-ro-rod::before{left:-7px}.tv-ro-rod::after{right:-7px}' +
+    '.tv-ro-t{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 500 clamp(24px,3.8vw,56px)/1.2 "Cormorant Garamond","Source Serif 4",Georgia,serif;color:#3a2f22;padding:0 9vw;opacity:0;z-index:3;text-wrap:balance}' +
+    '.tv-ro-t small{display:block;margin-bottom:18px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:#8a6b3e;font-style:normal}';
+  (document.head || doc).appendChild(roCss);
+  function easeIO(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function ro(){ var d = document.createElement('div'); d.className = 'tv-ro'; d.setAttribute('aria-hidden','true'); doc.appendChild(d); return d; }
+  function roTitle(host, title){
+    var t = document.createElement('div'); t.className = 'tv-ro-t';
+    t.innerHTML = '<small>Biblioteca Nalanda</small>' + String(title || '').replace(/[&<>]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]; });
+    host.appendChild(t); return t;
+  }
+  function rolloOut(rect, title, done){
+    var W = window.innerWidth, H = window.innerHeight, host = ro();
+    var p = document.createElement('div'); p.className = 'tv-ro-p'; host.appendChild(p);
+    var rt = document.createElement('i'), rb = document.createElement('i'); rt.className = 'tv-ro-rod'; rb.className = 'tv-ro-rod'; p.appendChild(rt); p.appendChild(rb);
+    var t = roTitle(host, title), t0 = null, D = 950, HOLD = 260;
+    (function step(now){
+      if(t0 === null) t0 = now;
+      var u = clamp((now - t0) / D, 0, 1), e = easeIO(u);
+      var l = rect.left * (1 - e), tp = rect.top * (1 - e), w = rect.width + (W - rect.width) * e, h = rect.height + (H - rect.height) * e;
+      p.style.cssText = 'left:' + l + 'px;top:' + tp + 'px;width:' + w + 'px;height:' + h + 'px';
+      rt.style.top = (-9 * (1 - e) + 0) + 'px'; rb.style.bottom = (-9 * (1 - e) + 0) + 'px';
+      t.style.opacity = clamp((u - .55) / .4, 0, 1);
+      if(u < 1) requestAnimationFrame(step); else setTimeout(done, HOLD);
+    })(performance.now());
+  }
+  function rolloIn(title){
+    var host = ro(), H = window.innerHeight, W = window.innerWidth;
+    function half(side){
+      var p = document.createElement('div'); p.className = 'tv-ro-p'; p.style.cssText = 'left:0;width:100%;' + (side === 't' ? 'top:0;height:' + (H / 2 + 1) + 'px;' : 'bottom:0;height:' + (H / 2 + 1) + 'px;') + 'box-shadow:none';
+      var r = document.createElement('i'); r.className = 'tv-ro-rod'; r.style.cssText = (side === 't' ? 'bottom:0' : 'top:0'); p.appendChild(r); host.appendChild(p); return { p: p, r: r };
+    }
+    var a = half('t'), b = half('b'), t = roTitle(host, title); t.style.opacity = 1;
+    doc.classList.add('tv-arr');
+    var HOLD = 320, D = 1250, t0 = null, fired = false;
+    (function step(now){
+      if(t0 === null) t0 = now;
+      var u = clamp((now - t0 - HOLD) / D, 0, 1), e = easeIO(u);
+      a.p.style.transform = 'translateY(' + (-e * (H / 2 + 40)) + 'px)'; b.p.style.transform = 'translateY(' + (e * (H / 2 + 40)) + 'px)';
+      t.style.opacity = 1 - clamp(u / .3, 0, 1);
+      if(!fired && u > .42){ fired = true; releaseTitles(); }
+      if(u < 1) requestAnimationFrame(step); else { host.remove(); doc.classList.remove('tv-arr'); doc.classList.remove('tv-hold'); releaseTitles(); }
+    })(performance.now());
+  }
+
   /* ---------- salida ---------- */
   var leaving = false;
-  function go(mode, href, x, y){
+  function go(mode, href, x, y, extra){
     if(leaving || reduce) { location.href = href; return; }
     leaving = true;
     var color = hex2rgb(INK);
-    var save = { m: mode, x: x/window.innerWidth, y: y/window.innerHeight, c: INK, t: Date.now() };
+    var save = { m: mode, x: x/window.innerWidth, y: y/window.innerHeight, c: INK, t: Date.now(), title: extra && extra.title };
     try{ sessionStorage.setItem(KEY, JSON.stringify(save)); }catch(e){}
     var nav = function(){ location.href = href; };
-    if(mode === 'puerta') doorOut(color, nav); else smokeOut(x, y, color, nav);
+    if(mode === 'rollo' && extra && extra.rect) rolloOut(extra.rect, extra.title, nav);
+    else if(mode === 'puerta') doorOut(color, nav); else smokeOut(x, y, color, nav);
     setTimeout(nav, 4000);
   }
 
@@ -198,15 +256,17 @@
     if(u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
     if(u.pathname === location.pathname && u.search === location.search) return;
     if(a.closest('.nav-adjacent')) return;
-    if(mode !== 'humo' && mode !== 'puerta') mode = pick(location, u);
+    if(mode !== 'humo' && mode !== 'puerta' && mode !== 'rollo') mode = pick(location, u);
     e.preventDefault();
     var x = e.clientX, y = e.clientY;
     if(!e.detail || (!x && !y)){ var r = a.getBoundingClientRect(); x = r.left + r.width/2; y = r.top + r.height/2; }
-    go(mode, u.href, x, y);
+    var extra = null;
+    if(mode === 'rollo'){ var rr = a.getBoundingClientRect(), h3 = a.querySelector('h3'); extra = { rect: { left: rr.left, top: rr.top, width: rr.width, height: rr.height }, title: h3 ? h3.textContent.trim() : '' }; }
+    go(mode, u.href, x, y, extra);
   }, true);
 
   window.addEventListener('pageshow', function(e){
-    if(e.persisted){ leaving = false; Array.prototype.forEach.call(document.querySelectorAll('.tv-ov,.tv-door'), function(n){ n.remove(); }); }
+    if(e.persisted){ leaving = false; Array.prototype.forEach.call(document.querySelectorAll('.tv-ov,.tv-door,.tv-ro'), function(n){ n.remove(); }); }
   });
 
   /* ---------- llegada ---------- */
@@ -219,7 +279,8 @@
     var color = hex2rgb(s.c || INK);
     T.holding = true; doc.classList.add('tv-hold');
     setTimeout(releaseTitles, 6000);
-    if(s.m === 'puerta') doorIn(color);
+    if(s.m === 'rollo') rolloIn(s.title);
+    else if(s.m === 'puerta') doorIn(color);
     else smokeIn(s.x*window.innerWidth, s.y*window.innerHeight, color);
   })();
 })();
