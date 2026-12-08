@@ -21,8 +21,7 @@
     if(b){
       var c = b.querySelector('.count'), m = c && c.textContent.match(/\d+/);
       n = m ? parseInt(m[0], 10) : b.querySelectorAll('.card.ready:not(.card-special)').length;
-      if(!b.id) b.id = 'ala-' + w.key;
-      w.id = b.id;
+      w.id = 'ala-' + w.key; /* la sala del museo (o el bloque, sin movimiento) lleva este id */
     }
     w.n = n; total += n;
   });
@@ -134,7 +133,7 @@
       var tn = el('text', { 'class': 'ru-name', x: cx, y: G.base + G.nameY }, a); tn.textContent = w.name;
       var tc = el('text', { 'class': 'ru-count', x: cx, y: G.base + G.countY }, a); tc.textContent = w.n + ' cuadernos';
       a.addEventListener('click', function(e){
-        var t = document.getElementById(w.id); if(!t) return;
+        var t = document.getElementById(w.id) || document.querySelector('.region-block.' + w.key); if(!t) return;
         e.preventDefault();
         if(window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(t, { offset: -12, duration: 1.8 }); else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
         try { history.replaceState(null, '', '#' + w.id); } catch(err){}
