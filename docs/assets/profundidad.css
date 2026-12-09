@@ -1,0 +1,26 @@
+/* Nalanda · Profundidad: una escena tallada fija detrás de cada cuaderno (según su acto), con paralaje, y modo linterna */
+.pf-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.13;
+  --tl-face:var(--paper,#F5F1E8);--tl-edge:#2B2A28;--tl-sh:rgba(54,36,16,.5);--tl-hl:rgba(255,255,255,.95);--tl-acc:#A13D2C}
+html[data-pais="cn"] .pf-bg{--tl-edge:#4a2a1e;--tl-acc:#9E2B25}
+html[data-pais="kr"] .pf-bg{--tl-edge:#1f3a4d;--tl-acc:#1f4e79}
+.pf-bg .pf-in{position:absolute;inset:-6vh 0;will-change:transform}
+.pf-bg .tl-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pf-bg .tl-svg path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pf-bg .tl-hatch{stroke:var(--tl-edge);stroke-width:1;opacity:.34}
+.pf-bg .tl-face{fill:var(--tl-face);stroke:var(--tl-edge);stroke-width:1.35}
+.pf-bg .tl-line{stroke:var(--tl-edge);stroke-width:1.35}
+.pf-bg .tl-hatchfill{stroke:none;opacity:.55}
+.pf-bg .tl-shc{fill:var(--tl-sh);stroke:var(--tl-sh);stroke-width:2.2;transform:translate(calc(var(--lx,-.6) * 3.2px),calc(var(--ly,-.7) * 3.2px))}
+.pf-bg .tl-hlc{fill:var(--tl-hl);stroke:var(--tl-hl);stroke-width:2.2;transform:translate(calc(var(--lx,-.6) * -3.2px),calc(var(--ly,-.7) * -3.2px))}
+.pf-bg .tl-chisel{fill:var(--tl-acc);filter:blur(1.5px)}
+
+/* modo linterna: la escena solo se ve alrededor del cursor */
+html.pf-lit .pf-bg{opacity:.36;-webkit-mask-image:radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 55%,transparent 100%)}
+.pf-lamp{position:fixed;z-index:70;right:max(18px,2.4vw);bottom:max(18px,2.4vw);display:none;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid var(--line,rgba(43,42,40,.2));border-radius:99px;background:rgba(245,241,232,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink-soft,#5a5650);font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .2s,color .2s}
+@media (hover:hover) and (pointer:fine){.pf-lamp{display:inline-flex}.pf-lamp:hover{color:var(--ink,#2B2A28);border-color:var(--tl-acc,#A13D2C)}}
+.pf-lamp:active{transform:scale(.97)}
+.pf-lamp:focus-visible{outline:2px solid var(--tl-acc,#A13D2C);outline-offset:3px}
+.pf-lamp i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;transition:background .2s,box-shadow .2s}
+.pf-lamp[aria-pressed="true"]{color:var(--ink,#2B2A28);border-color:var(--tl-acc,#A13D2C)}
+.pf-lamp[aria-pressed="true"] i{background:#E2A654;border-color:#E2A654;box-shadow:0 0 10px 2px rgba(226,166,84,.7)}
+@media print{.pf-bg,.pf-lamp{display:none!important}}
