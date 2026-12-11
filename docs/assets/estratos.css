@@ -1,0 +1,58 @@
+/* Nalanda · Estratos: línea de tiempo de los tres países; cada cuaderno es una lámpara (encendida si ya se leyó) */
+.estratos{position:relative;margin:2rem 0 5rem;padding:2.2rem 0 0;border-top:1px solid var(--line,rgba(36,32,25,.14))}
+.es-eyebrow{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--stone,#5a5650);margin:0 0 .9rem}
+.es-h{margin:0 0 .6rem;font:400 clamp(28px,3.4vw,46px)/1.12 'Cormorant Garamond','Crimson Pro',serif;letter-spacing:-.01em;text-wrap:balance}
+.es-h em{font-style:italic;color:var(--vermillion,#A13D2C)}
+.es-sub{margin:0 0 1.6rem;font:500 12px/1.6 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--stone,#5a5650);display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.es-sub b{color:var(--ink,#2B2A28);font-weight:600}
+.es-key{display:inline-flex;align-items:center;gap:7px}
+.es-key i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--stone,#5a5650)}
+.es-key i.on{background:#E2A654;border-color:#E2A654;box-shadow:0 0 8px 1px rgba(226,166,84,.7)}
+.es-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.es-board{position:relative;min-width:880px;padding-top:30px}
+.es-axis{position:absolute;left:0;right:0;top:0;height:24px;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:var(--stone,#5a5650)}
+.es-axis span{position:absolute;top:0;transform:translateX(-50%)}
+.es-axis span::after{content:"";position:absolute;left:50%;top:15px;width:1px;height:6px;background:currentColor;opacity:.5}
+.es-row{position:relative;margin-bottom:10px;border:1px solid var(--line,rgba(36,32,25,.14));border-radius:2px;
+  --c:var(--region-accent,#3E4E72);
+  background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(36,32,25,.045) 11px 12px),linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,transparent),color-mix(in srgb,var(--c) 3%,transparent))}
+.es-row.japon{--c:var(--japan-indigo,#3E4E72)}
+.es-row.china{--c:var(--china-imperial,#9E2B25)}
+.es-row.corea{--c:var(--korea-celadon-deep,#4F6E60)}
+.es-name{position:absolute;left:12px;top:8px;font:italic 500 17px/1 'Cormorant Garamond','Crimson Pro',serif;color:var(--c);pointer-events:none}
+.es-grid{position:absolute;inset:0;pointer-events:none}
+.es-grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--ink,#2B2A28);opacity:.07}
+.es-span{position:absolute;height:2px;border-radius:1px;background:var(--c);opacity:.38;transform-origin:0 50%}
+.es-pt{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;display:block;border-radius:50%;text-decoration:none;color:var(--c);outline:none;
+  transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.es-pt::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--c);background:var(--paper,#F5F1E8);transition:background .2s,box-shadow .2s}
+.es-pt.is-read::before{background:#E2A654;border-color:#E2A654;box-shadow:0 0 10px 2px rgba(226,166,84,.65)}
+@media (hover:hover){.es-pt:hover{transform:scale(1.25)}.es-pt:hover::before{background:var(--c)}.es-pt.is-read:hover::before{background:#E2A654}}
+.es-pt:focus-visible::before,.es-pt.on::before{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent)}
+.es-pt:active{transform:scale(.94)}
+.es-tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);width:max-content;max-width:230px;padding:9px 12px;border-radius:2px;background:#1a1712;color:#EFE6D2;pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .18s,transform .18s cubic-bezier(.23,1,.32,1),visibility .18s;z-index:5;text-align:left}
+.es-tip h3{margin:0;font:500 13px/1.3 'Source Serif 4','Crimson Pro',serif}
+.es-tip small{display:block;margin-top:4px;font:500 10px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#E2A654}
+.es-pt.tip-l .es-tip{left:auto;right:-6px;transform:translate(0,4px)}
+.es-pt.tip-r .es-tip{left:-6px;transform:translate(0,4px)}
+.es-pt:hover .es-tip,.es-pt:focus-visible .es-tip,.es-pt.on .es-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.es-pt.tip-l:hover .es-tip,.es-pt.tip-l:focus-visible .es-tip,.es-pt.tip-l.on .es-tip,.es-pt.tip-r:hover .es-tip,.es-pt.tip-r:focus-visible .es-tip,.es-pt.tip-r.on .es-tip{transform:translate(0,0)}
+.es-pt:hover,.es-pt:focus-visible,.es-pt.on{z-index:6}
+.es-hint{display:none;margin:.6rem 0 0;font:500 10px/1.4 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--stone,#5a5650)}
+@media (max-width:900px){.es-hint{display:block}}
+/* entrada: la franja se talla de izquierda a derecha */
+.es-row.pre{clip-path:inset(0 100% 0 0)}
+.es-row.pre .es-pt{opacity:0}
+@media (prefers-reduced-motion:reduce){.es-pt,.es-tip{transition:none}}
+
+/* sonido (opcional) */
+.so-btn{position:fixed;z-index:70;left:max(18px,2.4vw);bottom:max(18px,2.4vw);display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid var(--line,rgba(36,32,25,.2));border-radius:99px;background:rgba(245,241,232,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--stone,#5a5650);font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .2s,color .2s}
+@media (hover:hover){.so-btn:hover{color:var(--ink,#2B2A28);border-color:var(--stone,#5a5650)}}
+.so-btn:active{transform:scale(.97)}
+.so-btn:focus-visible{outline:2px solid var(--vermillion,#A13D2C);outline-offset:3px}
+.so-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.so-btn .w{opacity:0;transition:opacity .2s}
+.so-btn[aria-pressed="true"]{color:var(--ink,#2B2A28);border-color:var(--vermillion,#A13D2C)}
+.so-btn[aria-pressed="true"] .w{opacity:1}
+html.in-sala .so-btn{opacity:0;pointer-events:none}

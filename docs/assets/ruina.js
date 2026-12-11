@@ -25,6 +25,9 @@
     }
     w.n = n; total += n;
   });
+  /* lo leído: las primeras lámparas de cada ala quedan encendidas, el resto es solo un aro */
+  var leidos = []; try{ leidos = JSON.parse(localStorage.getItem('nalanda.leidos') || '[]'); if(!Array.isArray(leidos)) leidos = []; }catch(e){}
+  WINGS.forEach(function(w){ w.read = Math.min(w.n, leidos.filter(function(s){ return String(s).indexOf(w.key + '/') === 0; }).length); });
   var p3 = phs[2]; if(p3 && total){ var em = p3.querySelector('em'); if(em) em.textContent = total + ' cuadernos.'; }
 
   function el(name, attrs, parent){
@@ -114,7 +117,7 @@
         var inRow = Math.min(perRow, n - r * perRow);
         for(var c = 0; c < inRow; c++){
           var x = G.cx[i] + (c - (inRow - 1) / 2) * G.lsp, y = G.base - 34 - r * G.lrow;
-          var g = el('g', { 'class': 'ru-lg', style: '--c:' + w.c + ';--d:' + (-(idx * .37) % 3.4).toFixed(2) + 's' }, gLamps);
+          var g = el('g', { 'class': 'ru-lg ' + (idx < w.read ? 'on' : 'off'), style: '--c:' + w.c + ';--d:' + (-(idx * .37) % 3.4).toFixed(2) + 's' }, gLamps);
           el('circle', { 'class': 'halo', cx: f(x), cy: f(y), r: f(G.lr * 3.2) }, g);
           el('circle', { 'class': 'core', cx: f(x), cy: f(y), r: G.lr }, g);
           list.push(g); idx++;
@@ -131,7 +134,7 @@
       el('rect', { 'class': 'hit', x: cx - G.w - 12, y: top, width: 2 * G.w + 24, height: G.H - top }, a);
       el('path', { 'class': 'arc-hl', d: 'M' + (cx - G.w + G.t) + ' ' + G.base + 'V' + (G.base - hp) + 'A' + (G.w - G.t) + ' ' + (G.w - G.t) + ' 0 0 1 ' + (cx + G.w - G.t) + ' ' + (G.base - hp) + 'V' + G.base }, a);
       var tn = el('text', { 'class': 'ru-name', x: cx, y: G.base + G.nameY }, a); tn.textContent = w.name;
-      var tc = el('text', { 'class': 'ru-count', x: cx, y: G.base + G.countY }, a); tc.textContent = w.n + ' cuadernos';
+      var tc = el('text', { 'class': 'ru-count', x: cx, y: G.base + G.countY }, a); tc.textContent = w.n + ' cuadernos' + (w.read ? ' · ' + w.read + ' leídos' : '');
       a.addEventListener('click', function(e){
         var t = document.getElementById(w.id) || document.querySelector('.region-block.' + w.key); if(!t) return;
         e.preventDefault();

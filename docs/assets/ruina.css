@@ -18,6 +18,8 @@
 .ru-sun-ring{fill:none;stroke:var(--ru-stroke);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55}
 .ru-lg{transform-box:fill-box;transform-origin:center}
 .ru-lg .core{fill:var(--c)}
+.ru-lg.off .core{fill-opacity:.18;stroke:var(--c);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.ru-lg.off .halo{display:none}
 .ru-lg .halo{fill:var(--c);opacity:.22;transform-box:fill-box;transform-origin:center;animation:ruFl 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes ruFl{0%,100%{transform:scale(1);opacity:.2}50%{transform:scale(1.35);opacity:.36}}
 
