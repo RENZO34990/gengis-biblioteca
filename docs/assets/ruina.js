@@ -147,7 +147,7 @@
     /* ---------- colores: de la noche al amanecer ---------- */
     var I = gsap.utils.interpolate;
     var DARK = { bg: '#161310', fg: '#EADFC6', em: '#E2A654', stroke: '#C9B07A', fill: 'rgba(201,176,122,0.07)', soft: 'rgba(234,223,198,0.55)' };
-    var DAWN = { bg: '#F6F1E6', fg: '#242019', em: '#9E2B25', stroke: '#6E5E3C', fill: 'rgba(110,94,60,0.06)', soft: 'rgba(36,32,25,0.55)' };
+    var DAWN = { bg: '#1c1712', fg: '#F3EAD6', em: '#EDB65F', stroke: '#D9C088', fill: 'rgba(217,192,136,0.10)', soft: 'rgba(243,234,214,0.62)' };
     function paint(p){
       stage.style.setProperty('--ru-bg', I(DARK.bg, DAWN.bg, p));
       stage.style.setProperty('--ru-fg', I(DARK.fg, DAWN.fg, p));
@@ -190,7 +190,7 @@
     if(reduce){
       paint(1); burnV.v = 0; setBurn();
       phs.forEach(function(p, i){ gsap.set(p, { autoAlpha: i === phs.length - 1 ? 1 : 0 }); if(i !== phs.length - 1) p.style.display = 'none'; });
-      stage.style.setProperty('--ru-bg', 'rgba(246,241,230,0)');
+      stage.style.setProperty('--ru-bg', '#12161d');
       return function(){ stopEmbers(); svg.textContent = ''; phs.forEach(function(p){ p.style.display = ''; }); };
     }
 
@@ -234,9 +234,9 @@
     });
     tl.fromTo(doors.reduce(function(a, d2){ return a.concat(d2.texts); }, []), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .8, stagger: .12 }, DAWN_AT + 1.7);
 
-    /* el fondo se disuelve en el papel de la página */
+    /* el fondo se funde con la piedra de la primera sala (sin corte de color) */
     var ks = { p: 0 };
-    tl.to(ks, { p: 1, duration: .7, ease: 'none', onUpdate: function(){ stage.style.setProperty('--ru-bg', I('rgb(246,241,230)', 'rgba(246,241,230,0)', ks.p)); } }, DAWN_AT + 3.9);
+    tl.to(ks, { p: 1, duration: 1.1, ease: 'none', onUpdate: function(){ stage.style.setProperty('--ru-bg', I(DAWN.bg, '#12161d', ks.p)); } }, DAWN_AT + 3.6);
     tl.to({}, { duration: .9 });
 
     return function(){ stopEmbers(); svg.textContent = ''; stage.removeAttribute('style'); gsap.set(phs, { clearProps: 'all' }); if(hint) gsap.set(hint, { clearProps: 'all' }); };

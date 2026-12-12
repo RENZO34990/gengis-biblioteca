@@ -1,0 +1,90 @@
+/* Nalanda · Piedra: un solo mundo. El portal entero es la sala de piedra (como las salas talladas);
+   los cuadernos son rollos de pergamino que se abren sobre ella. Se carga DESPUÉS del estilo del portal. */
+body{
+  --stone-bg:#12161d;
+  --ivory:#14110f; --paper:#1b1713; --ink:#EADFC6; --editorial-black:#F3EAD6; --stone:#A89F8B; --warm-gray:#C4BAA4; --gold:#D2AE62;
+  --line:rgba(234,223,198,.16);
+  --pd-parch:linear-gradient(180deg,#e9dec6,#f3ebda 18%,#f3ebda 82%,#e3d6bb);
+  color:var(--ink);
+}
+.paper-grain{opacity:.07;mix-blend-mode:screen}
+.age{opacity:.4}
+.beam{opacity:.5!important}
+.ink-wash.w1{background:radial-gradient(ellipse,rgba(224,102,76,.07),transparent 68%)}
+.ink-wash.w2{background:radial-gradient(ellipse,rgba(120,150,210,.06),transparent 68%)}
+.memory svg{fill:#F3EAD6}
+.spine-nav{background:none}
+.spine-nav::before{content:"";position:fixed;left:0;right:0;top:0;height:5.4rem;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(10,11,14,.82) 30%,transparent)}
+.back-triveni:hover{color:#F3EAD6}
+
+/* acentos legibles sobre piedra; en los rollos vuelven los tonos profundos */
+.region-block.japon{--region-accent:#9fb2da}
+.region-block.china{--region-accent:#E0664C}
+.region-block.corea,.region-block.corea .acto{--region-accent:#8fc4a8}
+.acto-dots .d-pol{background:#9fb2da}
+.region-head .count,.acto-meta{color:var(--warm-gray)}
+.acto-blurb{color:var(--warm-gray)}
+.acto:not(.open) .acto-blurb{background:#1b1713;border-color:rgba(234,223,198,.22);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#acto-jp-2-wrap.open .acto-cards::after{background:linear-gradient(to top,#12161d 5%,transparent 75%)}
+#acto-jp-4-wrap.open .acto-cards::after{background:linear-gradient(100deg,transparent,#12161d 28%,#12161d 72%,transparent)}
+.region-block.seen .region-glyph{opacity:.07}
+
+/* las tarjetas son rollos de pergamino */
+.card{background:var(--pd-parch);--ink:#242019;--editorial-black:#161310;--stone:#6E675A;--warm-gray:#655E4F;--line:rgba(36,32,25,.16);color:#242019;border-color:rgba(36,32,25,.18)}
+.region-block.japon .card{--region-accent:var(--japan-indigo)}
+.region-block.china .card{--region-accent:var(--china-imperial)}
+.region-block.corea .card:not(.card-special){--region-accent:var(--korea-celadon-deep)}
+.card::before{background:rgba(234,223,198,.05);border-color:rgba(234,223,198,.2)}
+.card.ready:hover{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--region-accent,var(--gold)),inset 0 12px 14px -12px rgba(92,64,28,.3),inset 0 -12px 14px -12px rgba(92,64,28,.3);border-color:transparent}
+.card.pending{opacity:1;background:rgba(234,223,198,.03);border:1px dashed rgba(234,223,198,.22);box-shadow:none;--ink:#EADFC6;--editorial-black:#F3EAD6;--stone:#A89F8B;--warm-gray:#A89F8B;color:#C4BAA4}
+.card.pending h3{color:#CFC5AE}
+.card.pending .tag,.card.pending .go{color:#8E8672}
+.card.card-special:hover{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px var(--special-accent)}
+
+/* colección (las tres líneas) */
+.collection{border-top-color:var(--line)}
+.collection-grid{border-color:var(--line)}
+.collection-grid .go,.collection-grid > :first-child .status,.collection-grid.active h3{color:#E0664C}
+.collection-grid > div[aria-current]{background:rgba(224,102,76,.07)}
+@media (hover:hover){.collection-grid > a:hover{background:rgba(210,174,98,.08)}}
+
+/* estratos */
+.estratos{border-top-color:var(--line)}
+.es-h em{color:#E0664C}
+.es-row{border-color:rgba(234,223,198,.16);background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(234,223,198,.04) 11px 12px),linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),color-mix(in srgb,var(--c) 3%,transparent))}
+.es-row.japon{--c:#9fb2da}.es-row.china{--c:#E0664C}.es-row.corea{--c:#8fc4a8}
+.es-grid i{background:#F3EAD6;opacity:.07}
+.es-tip{background:#f3ebda;color:#242019}
+.es-tip small{color:#8a5a14}
+.es-pt::before{background:#14110f}
+.es-pt.is-read::before{background:#E2A654}
+@media (hover:hover){.es-pt:hover::before{background:var(--c)}.es-pt.is-read:hover::before{background:#E2A654}}
+
+/* continuar, sonido */
+.ro-cont{background:rgba(234,223,198,.05);border-color:#E0664C;color:#F3EAD6}
+@media (hover:hover){.ro-cont:hover{background:rgba(234,223,198,.1)}}
+.ro-cont-k{color:#E0664C}
+.ro-cont-p{color:var(--warm-gray)}
+.so-btn{background:rgba(18,22,29,.78);border-color:rgba(234,223,198,.24);color:#CFC5AE}
+@media (hover:hover){.so-btn:hover{color:#F3EAD6;border-color:rgba(234,223,198,.5)}}
+.so-btn[aria-pressed="true"]{color:#F3EAD6;border-color:#E2A654}
+
+/* cabecera, departamento y pie */
+header h1{color:#F3EAD6}
+header h1 .accent{color:#EDB65F}
+header p.dek{color:var(--warm-gray)}
+.dept{background:transparent;border-top-color:var(--line);--kz-navy:#EAF1F2;--kz-text-secondary:#B9C4C6;--kz-teal:#6fd0cb;--kz-paper:#0c1620}
+.dept-card,.club-figs li{background:#f3ebda;--kz-navy:#0E2233;--kz-text-secondary:#4a5a5f;--kz-teal:#1E8E8A;color:#242019;border-color:rgba(36,32,25,.16)}
+a.dept-card:hover,a.dept-card:focus-visible{box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.dept-card.pending{background:transparent;border-color:rgba(234,223,198,.28);border-left-color:var(--kz-sand);--kz-navy:#EAF1F2;--kz-text-secondary:#B9C4C6;color:#EAF1F2}
+.club-epic{color:#EDB65F}
+.club-link{color:#EAF1F2;border-bottom-color:rgba(234,241,242,.5)}
+@media (hover:hover){.club-link:hover{color:#EDB65F}}
+footer{background:transparent;border-top-color:var(--line);color:#B9C4C6}
+.publisher-seal{color:#B9C4C6}
+.publisher-seal .ps-text strong{color:#EAF1F2}
+@media (hover:hover){.publisher-seal:hover{background:rgba(234,241,242,.07)}}
+.card-grid{gap:2.2rem 2.4rem}
+.eyebrow,.dept .eyebrow{color:#D2AE62}
+.dept-contact a{color:#6fd0cb}
+.es-name{color:color-mix(in srgb,var(--c) 68%,#fff)}

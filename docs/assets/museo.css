@@ -18,6 +18,10 @@ html.in-sala .lamp,html.in-sala .thread,html.in-sala .spine-nav{opacity:0!import
 .sala-japon .sala-stage{--tl-slab:#12161d;--tl-face:#0b0e14;--tl-edge:#b9b08c;--tl-acc:#9fb2da}
 .sala-china .sala-stage{--tl-slab:#1b0f0e;--tl-face:#120909;--tl-edge:#cfa94a;--tl-acc:#e0664c}
 .sala-corea .sala-stage{--tl-slab:#0f1613;--tl-face:#09100d;--tl-edge:#a7c3b3;--tl-acc:#8fc4a8}
+.sala-japon .sala-stage{--prev:#12161d}
+.sala-china .sala-stage{--prev:#12161d}
+.sala-corea .sala-stage{--prev:#1b0f0e}
+.sala-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:30dvh;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--prev,#12161d) 0%,transparent 100%)}
 .sala-stone{position:absolute;inset:0;z-index:-2;pointer-events:none;
   background:radial-gradient(ellipse 90% 70% at 50% 40%,rgba(255,255,255,.055),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 120%,rgba(0,0,0,.55),transparent 60%);
 }

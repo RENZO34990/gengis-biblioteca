@@ -28,7 +28,7 @@
 
   /* estructura */
   var sec = document.createElement('section'); sec.className = 'estratos'; sec.id = 'estratos'; sec.setAttribute('aria-label', 'Línea de tiempo de los cuadernos');
-  sec.innerHTML = '<p class="es-eyebrow">Estratos</p><h2 class="es-h">Cuatro siglos, tres países, <em>un mismo suelo.</em></h2>' +
+  sec.innerHTML = '<h2 class="es-h">Cuatro siglos, tres países, <em>un mismo suelo.</em></h2>' +
     '<p class="es-sub"><span><b>' + read + '</b> de ' + total + ' leídos</span><span class="es-key"><i class="on"></i>leído</span><span class="es-key"><i></i>por leer</span></p>';
   var sc = document.createElement('div'); sc.className = 'es-scroll'; sec.appendChild(sc);
   var board = document.createElement('div'); board.className = 'es-board'; sc.appendChild(board);

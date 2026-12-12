@@ -501,6 +501,7 @@ h1,h2,h3,.acto-title,.title-pinyin,.title-romaji,.title-romaja,p,li,.lbl{overflo
   @keyframes jpEnso{from{opacity:0; transform:rotate(-230deg) scale(.7)} to{opacity:.75; transform:rotate(-30deg) scale(1)}}
   @keyframes krRing{from{opacity:0; transform:scale(1.7)} to{opacity:1; transform:none}}
 </style>
+<link rel="stylesheet" href="assets/piedra.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -1463,8 +1464,8 @@ h1,h2,h3,.acto-title,.title-pinyin,.title-romaji,.title-romaja,p,li,.lbl{overflo
     blocks.forEach(function(b){ var hd = b.querySelector('.region-head'); if(hd) io.observe(hd); });
   } else { blocks.forEach(see); }
   // 3) el color de la sala fluye entre paises (sin limites visibles). Solo se escribe cuando cambia y sin tocar la raiz.
-  var HERO = { bg: [246,241,230], tc: [158,43,37], lc: [96,70,32], lg: [255,204,118] };
-  var STOP = { japon: { bg: [240,239,232], tc: [62,78,114], lc: [40,52,84], lg: [255,236,214] }, china: { bg: [247,237,224], tc: [158,43,37], lc: [120,36,30], lg: [255,206,128] }, corea: { bg: [235,240,230], tc: [79,110,96], lc: [36,64,52], lg: [218,240,228] } };
+  var HERO = { bg: [18,22,29], tc: [224,102,76], lc: [10,12,16], lg: [255,204,118] };
+  var STOP = { japon: { bg: [18,22,29], tc: [159,178,218], lc: [10,12,16], lg: [214,226,255] }, china: { bg: [27,15,14], tc: [224,102,76], lc: [18,8,8], lg: [255,206,128] }, corea: { bg: [15,22,19], tc: [143,196,168], lc: [8,14,11], lg: [218,240,228] } };
   function kind(b){ return b.classList.contains('japon') ? 'japon' : b.classList.contains('china') ? 'china' : 'corea'; }
   function mix(a, b, t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
   function triple(c){ return Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]); }
@@ -1472,7 +1473,7 @@ h1,h2,h3,.acto-title,.title-pinyin,.title-romaji,.title-romaja,p,li,.lbl{overflo
   function measure(){
     var sy = window.pageYOffset;
     pts = [{ y: 0, c: HERO }];
-    blocks.forEach(function(b){ var r = b.getBoundingClientRect(); pts.push({ y: sy + r.top + r.height * .42, c: STOP[kind(b)], b: b, g: b.querySelector('.region-glyph'), top: sy + r.top, h: r.height }); });
+    blocks.forEach(function(b){ var r = b.getBoundingClientRect(), top = sy + r.top, g = b.querySelector('.region-glyph'); pts.push({ y: top + 40, c: STOP[kind(b)], b: b, g: g, top: top, h: r.height }); pts.push({ y: top + r.height - 40, c: STOP[kind(b)], top: top, h: r.height }); });
     lastKey = '';
   }
   function update(){

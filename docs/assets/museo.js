@@ -20,7 +20,7 @@
   WINGS.forEach(function(w){
     var block = main.querySelector('.region-block.' + w.key);
     if(!block) return;
-    if(reduce){ block.id = 'ala-' + w.key; return; }
+    if(reduce){ block.id = 'lista-' + w.key; return; }
     block.id = 'lista-' + w.key;
 
     /* datos del portal */
@@ -107,4 +107,11 @@
     tl.to(bar, { scaleX: 1, duration: tl.duration(), ease: 'none' }, 0);
     tl.to({}, { duration: .8 });
   });
+  /* venir desde un cuaderno: #lista-<país> cae en la lista, con los anclajes ya medidos */
+  function toHash(){
+    var mm = location.hash.match(/^#(lista-[a-z]+)$/); if(!mm) return; var t = document.getElementById(mm[1]); if(!t) return;
+    if(window.ScrollTrigger) ScrollTrigger.refresh();
+    if(window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(t, { offset: -70, immediate: true }); else t.scrollIntoView();
+  }
+  if(document.readyState === 'complete') setTimeout(toHash, 300); else addEventListener('load', function(){ setTimeout(toHash, 350); });
 })();

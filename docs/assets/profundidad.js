@@ -23,19 +23,51 @@
   }
 
   var api = null, last = -1, lastP = 0, ticking = false, inner = null;
-  function frame(){
+  var frame = function(){
     ticking = false;
     var p = progress(); check(p);
     if(!api) return;
     if(inner && !reduce) inner.style.transform = 'translate3d(0,' + (-p * 6).toFixed(2) + 'vh,0)';
     var c = reduce ? 1 : Math.min(1, .22 + p * 1.5);
     if(Math.abs(c - last) > .008){ api.set(c); last = c; }
-  }
+  };
   function req(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);
 
   if(!key || !window.Tallado || !window.Tallado.scenes[key]){ req(); return; }
+
+  /* --- volver a la lista del país y umbral de salida --- */
+  var paisDir = id ? id.split('/')[0] : '', NOMBRE = { japon: 'Japón', china: 'China', corea: 'Corea del Sur' };
+  var tr = document.querySelector('.top-return');
+  if(tr && paisDir) tr.setAttribute('href', tr.getAttribute('href').split('#')[0] + '#lista-' + paisDir);
+  var exit = null, api2 = null, svg2 = null;
+  function buildExit(){
+    if(!key || !window.Tallado || !window.Tallado.scenes[key] || !paisDir) return;
+    var nextA = [].slice.call(document.querySelectorAll('a')).filter(function(a){ var d = a.querySelector('.dir'); return d && /siguiente/i.test(d.textContent); })[0];
+    var ttl = nextA && nextA.querySelector('.ttl');
+    exit = document.createElement('section'); exit.className = 'pf-exit'; exit.setAttribute('data-pais', root.getAttribute('data-pais') || '');
+    exit.setAttribute('aria-label', 'Salida del cuaderno');
+    try{ exit.style.setProperty('--pf-paper', getComputedStyle(document.body).backgroundColor); }catch(e){}
+    var sc = document.createElement('div'); sc.className = 'pf-exit-scene'; sc.setAttribute('aria-hidden', 'true'); exit.appendChild(sc);
+    svg2 = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sc.appendChild(svg2);
+    var inn = document.createElement('div'); inn.className = 'pf-exit-in'; exit.appendChild(inn);
+    inn.innerHTML = '<p class="pf-k"></p><h2 class="pf-h">Vuelve a la <em>sala</em>.</h2><div class="pf-btns"></div>';
+    inn.querySelector('.pf-k').textContent = 'Fin del cuaderno · ' + (NOMBRE[paisDir] || '');
+    var b1 = document.createElement('a'); b1.className = 'pf-b main'; b1.href = '../../index.html#lista-' + paisDir; b1.textContent = 'Sala de ' + (NOMBRE[paisDir] || 'la biblioteca');
+    inn.querySelector('.pf-btns').appendChild(b1);
+    if(nextA){ var b2 = document.createElement('a'); b2.className = 'pf-b'; b2.href = nextA.getAttribute('href'); b2.textContent = 'Siguiente' + (ttl ? ': ' + ttl.textContent.replace(/\s*→\s*$/, '').trim() : '') + ' →'; inn.querySelector('.pf-btns').appendChild(b2); }
+    document.body.appendChild(exit);
+    api2 = window.Tallado.mount(svg2, key); api2.set(reduce ? 1 : 0);
+    function fit2(){ window.Tallado.fit(svg2, api2.fx, 1.1); } fit2(); addEventListener('resize', fit2);
+  }
+  var lastE = -1;
+  function frameExit(){
+    if(!exit || !api2) return;
+    var r = exit.getBoundingClientRect(), v = reduce ? 1 : Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .8)));
+    if(Math.abs(v - lastE) > .008){ api2.set(v); lastE = v; }
+  }
+  var _frame = frame; frame = function(){ _frame(); frameExit(); };
 
   /* --- escena de fondo --- */
   var bg = document.createElement('div'); bg.className = 'pf-bg'; bg.setAttribute('aria-hidden', 'true');
@@ -67,5 +99,6 @@
     if(lsGet(LS.lin) === '1'){ root.classList.add('pf-lit'); btn.setAttribute('aria-pressed', 'true'); }
     bg.style.setProperty('--mx', '50%'); bg.style.setProperty('--my', '50%');
   }
+  buildExit();
   req();
 })();
